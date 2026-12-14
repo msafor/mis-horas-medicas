@@ -8,7 +8,7 @@
         - Teléfono físico en la misma red Wi-Fi: http://192.168.1.X:8000/
         - Servidor desplegado en Render: https://tu-proyecto.onrender.com/
     -->
-    <string name="server_url">http://10.0.2.2:8000/</string>
+    <string name="server_url">https://mis-horas-medicas.onrender.com/</string>
 
     <string name="error_title">Sin conexión con el servidor</string>
     <string name="error_message">No se pudo cargar Mis Horas Médicas. Verifica tu conexión a internet o que el servidor esté encendido.</string>
