@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mis-horas-medicas
+    runtime: python
+    plan: free
+    buildCommand: "bash backend/build.sh"
+    startCommand: "gunicorn --chdir backend config.wsgi:application"
+    healthCheckPath: "/api/health/"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

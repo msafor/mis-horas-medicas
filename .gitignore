@@ -1,0 +1,17 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+backend/staticfiles/
+.env
+venv/
+.venv/
+
+# Android Studio / Gradle
+android_app/.gradle/
+android_app/local.properties
+android_app/app/build/
+android_app/build/
+*.apk
+*.aab
+.idea/

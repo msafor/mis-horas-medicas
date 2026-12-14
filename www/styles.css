@@ -1,0 +1,531 @@
+/* ==========================================================================
+   Mis Horas Médicas - Hoja de estilos de Alta Accesibilidad (Baja Visión)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-style: normal !important;
+}
+
+/* Tema por defecto: Modo Oscuro de Alto Contraste */
+:root,
+body.theme-dark {
+  --bg-page: #0B0F19;
+  --bg-card: #161E31;
+  --bg-card-past: #111827;
+  --bg-input: #0B0F19;
+  --text-main: #FFFFFF;
+  --text-secondary: #F1F5F9;
+  --accent-amber: #FACC15;
+  --accent-amber-text: #0B0F19;
+  --accent-cyan: #38BDF8;
+  --accent-cyan-text: #0B0F19;
+  --btn-secondary-bg: #1E293B;
+  --btn-secondary-text: #FFFFFF;
+  --btn-secondary-border: #94A3B8;
+  --border-card: #38BDF8;
+  --border-subtle: #64748B;
+  --border-input: #CBD5E1;
+  --notes-bg: #1E293B;
+  --notes-border: #FACC15;
+  --danger-bg: #B91C1C;
+  --danger-text: #FFFFFF;
+  --danger-border: #FCA5A5;
+  --status-bg: #14532D;
+  --status-text: #FFFFFF;
+  --status-border: #4ADE80;
+  --error-bg: #7F1D1D;
+  --error-text: #FFFFFF;
+  --error-border: #FCA5A5;
+  --focus-ring: #FACC15;
+  --border-width: 3px;
+  --color-scheme: dark;
+}
+
+/* Modo Claro de Alto Contraste */
+body.theme-light {
+  --bg-page: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-past: #F8FAFC;
+  --bg-input: #FFFFFF;
+  --text-main: #000000;
+  --text-secondary: #000000;
+  --accent-amber: #FACC15;
+  --accent-amber-text: #000000;
+  --accent-cyan: #BAE6FD;
+  --accent-cyan-text: #000000;
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-text: #000000;
+  --btn-secondary-border: #000000;
+  --border-card: #000000;
+  --border-subtle: #000000;
+  --border-input: #000000;
+  --notes-bg: #FEF9C3;
+  --notes-border: #000000;
+  --danger-bg: #B91C1C;
+  --danger-text: #FFFFFF;
+  --danger-border: #000000;
+  --status-bg: #DCFCE7;
+  --status-text: #000000;
+  --status-border: #000000;
+  --error-bg: #FEE2E2;
+  --error-text: #000000;
+  --error-border: #000000;
+  --focus-ring: #000000;
+  --border-width: 3px;
+  --color-scheme: light;
+}
+
+html {
+  font-size: 20px;
+  color-scheme: var(--color-scheme);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 24px);
+}
+
+.app-shell {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* Utilidad de visibilidad */
+.hidden {
+  display: none !important;
+}
+
+/* Foco de alta visibilidad */
+:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Encabezado superior */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.section-heading {
+  margin: 0 0 18px 0;
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.subsection-heading {
+  margin: 24px 0 16px 0;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+body.theme-light .subsection-heading {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Botones de alta accesibilidad (mínimo 60px de altura) */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: var(--border-width) solid var(--border-subtle);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+
+.btn-giant {
+  min-height: 80px;
+  font-size: 24px;
+  padding: 18px 22px;
+}
+
+.btn-large {
+  min-height: 68px;
+  font-size: 22px;
+}
+
+.btn-primary {
+  background-color: var(--accent-amber);
+  color: var(--accent-amber-text);
+  border-color: var(--accent-amber-text);
+}
+
+body.theme-dark .btn-primary {
+  border-color: #FEF08A;
+}
+
+.btn-accent-cyan {
+  background-color: var(--accent-cyan);
+  color: var(--accent-cyan-text);
+  border-color: var(--accent-cyan-text);
+}
+
+body.theme-dark .btn-accent-cyan {
+  border-color: #BAE6FD;
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border-color: var(--btn-secondary-border);
+}
+
+.btn-theme {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border-color: var(--accent-amber);
+  min-height: 64px;
+  font-size: 21px;
+}
+
+body.theme-light .btn-theme {
+  border-color: #000000;
+  background-color: #FEF08A;
+  color: #000000;
+}
+
+.btn-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.btn:active {
+  opacity: 0.88;
+}
+
+/* Contenedores con separación mínima de 16px */
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.view-nav {
+  margin-bottom: 20px;
+}
+
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Banner de estado / confirmación */
+.status-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  background-color: var(--status-bg);
+  color: var(--status-text);
+  border: var(--border-width) solid var(--status-border);
+}
+
+.status-banner-text {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Caja de error en formulario */
+.error-box {
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: var(--border-width) solid var(--error-border);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Tarjeta destacada de Próxima Hora Médica */
+.appointment-card {
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--border-card);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.appointment-card--hero {
+  border-color: var(--accent-amber);
+}
+
+body.theme-light .appointment-card--hero {
+  border-color: #000000;
+}
+
+.appointment-card--past {
+  background-color: var(--bg-card-past);
+  border-color: var(--border-subtle);
+}
+
+.card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background-color: var(--accent-amber);
+  color: var(--accent-amber-text);
+  border: 2px solid var(--accent-amber-text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card-date {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+body.theme-light .card-date {
+  color: #000000;
+}
+
+.card-time {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+body.theme-light .card-time {
+  color: #000000;
+  background-color: #E0F2FE;
+  border: 3px solid #000000;
+  padding: 8px 14px;
+  border-radius: 10px;
+  align-self: flex-start;
+}
+
+.card-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.card-detail-row {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.detail-label {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.detail-value {
+  display: block;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.card-notes {
+  margin-top: 6px;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: var(--notes-bg);
+  border: var(--border-width) solid var(--notes-border);
+}
+
+.card-notes-title {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+body.theme-light .card-notes-title {
+  color: #000000;
+}
+
+.card-notes-text {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+/* Estado vacío */
+.empty-card {
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.empty-card-title {
+  margin: 0 0 12px 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+body.theme-light .empty-card-title {
+  color: #000000;
+}
+
+.empty-card-text {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+/* Formulario vertical accesible */
+.appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 62px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: var(--border-width) solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.form-input::placeholder {
+  color: #94A3B8;
+  opacity: 1;
+  font-weight: 500;
+}
+
+body.theme-light .form-input::placeholder {
+  color: #475569;
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-input.input-invalid {
+  border-color: #EF4444;
+  border-width: 4px;
+}
+
+/* Diálogo modal accesible para eliminar */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 600px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 4px solid var(--accent-amber);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+body.theme-light .modal-card {
+  border-color: #000000;
+}
+
+.modal-desc {
+  margin: 0 0 20px 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+/* Respeto estricto a preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

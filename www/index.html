@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mis Horas Médicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <!-- Encabezado principal persistente -->
+    <header class="app-header">
+      <div class="header-brand">
+        <h1 class="app-title">Mis Horas Médicas</h1>
+      </div>
+      <button
+        type="button"
+        id="btn-toggle-theme"
+        class="btn btn-theme"
+        aria-pressed="false"
+      >
+        ☀️ Cambiar a Modo Claro Alto Contraste
+      </button>
+    </header>
+
+    <!-- Zona de mensajes de confirmación / alerta accesibles -->
+    <div
+      id="status-banner"
+      class="status-banner hidden"
+      role="status"
+      aria-live="polite"
+    >
+      <p id="status-banner-text" class="status-banner-text"></p>
+      <button
+        type="button"
+        id="btn-close-banner"
+        class="btn btn-secondary btn-compact-label"
+      >
+        ✖ Cerrar aviso
+      </button>
+    </div>
+
+    <main id="main-content" class="main-content">
+      <!-- PANTALLA 1: INICIO (PRÓXIMA HORA MÉDICA) -->
+      <section id="view-home" class="view active" aria-labelledby="home-heading">
+        <h2 id="home-heading" class="section-heading">Tu Próxima Hora Médica</h2>
+
+        <div id="next-appointment-container"></div>
+
+        <div class="action-stack">
+          <button
+            type="button"
+            id="btn-speak-next"
+            class="btn btn-primary btn-giant"
+          >
+            🔊 ESCUCHAR PRÓXIMA HORA
+          </button>
+
+          <button
+            type="button"
+            id="btn-go-add"
+            class="btn btn-accent-cyan btn-large"
+          >
+            ➕ AGREGAR HORA
+          </button>
+
+          <button
+            type="button"
+            id="btn-go-list"
+            class="btn btn-secondary btn-large"
+          >
+            📅 VER TODAS LAS HORAS
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA 2: AGREGAR / EDITAR HORA MÉDICA -->
+      <section id="view-form" class="view hidden" aria-labelledby="form-heading">
+        <div class="view-nav">
+          <button
+            type="button"
+            id="btn-form-back"
+            class="btn btn-secondary"
+          >
+            ⬅️ VOLVER AL INICIO
+          </button>
+        </div>
+
+        <h2 id="form-heading" class="section-heading">Agregar Hora Médica</h2>
+
+        <div
+          id="form-error-box"
+          class="error-box hidden"
+          role="alert"
+          aria-live="assertive"
+        ></div>
+
+        <form id="appointment-form" class="appointment-form" novalidate>
+          <input type="hidden" id="field-id" value="">
+
+          <div class="form-group">
+            <label for="field-patient" class="form-label">
+              Paciente (ej. Mamá, Hijo, Otro)
+            </label>
+            <input
+              type="text"
+              id="field-patient"
+              name="patient"
+              class="form-input"
+              placeholder="Ej: Mamá"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="field-specialty" class="form-label">
+              Especialidad (ej. Oftalmología, Medicina General, Exámenes)
+            </label>
+            <input
+              type="text"
+              id="field-specialty"
+              name="specialty"
+              class="form-input"
+              placeholder="Ej: Oftalmología"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="field-location" class="form-label">
+              Centro médico / Dirección
+            </label>
+            <input
+              type="text"
+              id="field-location"
+              name="location"
+              class="form-input"
+              placeholder="Ej: CESFAM Los Andes, Av. Central 450"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="field-date" class="form-label">
+              Fecha de la cita
+            </label>
+            <input
+              type="date"
+              id="field-date"
+              name="date"
+              class="form-input"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="field-time" class="form-label">
+              Hora de la cita
+            </label>
+            <input
+              type="time"
+              id="field-time"
+              name="time"
+              class="form-input"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="field-notes" class="form-label">
+              Preparación / Notas importantes (ej. Llevar carné, ir en ayunas)
+            </label>
+            <textarea
+              id="field-notes"
+              name="notes"
+              class="form-input form-textarea"
+              rows="3"
+              placeholder="Ej: Ir en ayunas, llevar cédula de identidad y exámenes anteriores"
+            ></textarea>
+          </div>
+
+          <div class="action-stack">
+            <button
+              type="submit"
+              id="btn-save-appointment"
+              class="btn btn-primary btn-giant"
+            >
+              💾 GUARDAR HORA MÉDICA
+            </button>
+
+            <button
+              type="button"
+              id="btn-cancel-form"
+              class="btn btn-secondary"
+            >
+              ✖ Cancelar y volver
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PANTALLA 3: LISTA DE TODAS LAS HORAS -->
+      <section id="view-list" class="view hidden" aria-labelledby="list-heading">
+        <div class="view-nav action-stack">
+          <button
+            type="button"
+            id="btn-list-back"
+            class="btn btn-secondary"
+          >
+            ⬅️ VOLVER AL INICIO
+          </button>
+          <button
+            type="button"
+            id="btn-list-add"
+            class="btn btn-accent-cyan"
+          >
+            ➕ AGREGAR NUEVA HORA
+          </button>
+        </div>
+
+        <h2 id="list-heading" class="section-heading">Todas las Horas Médicas</h2>
+
+        <div class="list-section">
+          <h3 class="subsection-heading">Próximas Citas</h3>
+          <div id="upcoming-list" class="cards-stack"></div>
+        </div>
+
+        <div class="list-section">
+          <h3 class="subsection-heading">Citas Pasadas</h3>
+          <div id="past-list" class="cards-stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Diálogo accesible de confirmación de borrado -->
+  <div
+    id="delete-modal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-modal-title"
+  >
+    <div class="modal-card">
+      <h2 id="delete-modal-title" class="section-heading">¿Eliminar esta hora médica?</h2>
+      <p id="delete-modal-desc" class="modal-desc"></p>
+      <div class="action-stack">
+        <button
+          type="button"
+          id="btn-confirm-delete"
+          class="btn btn-danger btn-large"
+        >
+          🗑️ SÍ, ELIMINAR HORA
+        </button>
+        <button
+          type="button"
+          id="btn-cancel-delete"
+          class="btn btn-secondary btn-large"
+        >
+          ⬅️ NO, MANTENER HORA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

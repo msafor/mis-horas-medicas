@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0B0F19</color>
+    <color name="card_dark">#161E31</color>
+    <color name="accent_amber">#FACC15</color>
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_dark">#0B0F19</color>
+</resources>
